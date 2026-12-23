@@ -1,559 +1,551 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b16">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ASUNAGI - AIとテクノロジーを活用したスマートフォンアプリの企画・開発を行う個人開発スタジオ。">
+  <meta name="theme-color" content="#ffffff">
 
-<title>ASUNAGI | Independent App Development Studio</title>
+  <title>ASUNAGI | Independent App Development Studio</title>
 
-<meta name="description" content="ASUNAGIはAIとテクノロジーを活用し、日常をより便利で快適にするスマートフォンアプリを開発する個人開発スタジオです。">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-html {
-    scroll-behavior: smooth;
-}
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Noto Sans JP", sans-serif;
+      color: #111;
+      background: #fff;
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+    }
 
-body {
-    background: #080b16;
-    color: #f5f7ff;
-    font-family: -apple-system, BlinkMacSystemFont,
-    "Segoe UI", "Noto Sans JP", sans-serif;
-    line-height: 1.8;
-}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 76px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid #eee;
+      z-index: 100;
+    }
 
-.container {
-    width: min(1120px, 88%);
-    margin: auto;
-}
-
-/* HEADER */
-
-header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 100;
-    background: rgba(8,11,22,.82);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(255,255,255,.07);
-}
-
-nav {
-    height: 76px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: 5px;
-}
-
-.nav-links {
-    display: flex;
-    gap: 32px;
-    font-size: 13px;
-    color: #aab2c8;
-}
-
-.nav-links a:hover {
-    color: #83aaff;
-}
-
-/* HERO */
-
-.hero {
-    min-height: 780px;
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle,
-    rgba(71,104,255,.25), transparent 70%);
-    top: 80px;
-    right: -100px;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 1;
-}
-
-.label {
-    color: #8baaff;
-    font-size: 12px;
-    letter-spacing: 4px;
-    font-weight: 700;
-}
-
-.hero h1 {
-    font-size: clamp(52px, 9vw, 108px);
-    line-height: 1.15;
-    letter-spacing: -4px;
-    margin: 30px 0;
-}
-
-.gradient {
-    background: linear-gradient(100deg,
-    #8daeff, #b69aff, #6bd9e8);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.hero p {
-    color: #aeb8ce;
-    font-size: 16px;
-    max-width: 550px;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 16px;
-    margin-top: 38px;
-    flex-wrap: wrap;
-}
-
-.btn {
-    padding: 13px 28px;
-    border-radius: 40px;
-    font-size: 13px;
-    font-weight: 700;
-    transition: .3s;
-}
-
-.btn-primary {
-    background: linear-gradient(100deg,#668dff,#9b79ff);
-    color: white;
-}
-
-.btn-outline {
-    border: 1px solid #48516c;
-    color: #dce4fa;
-}
-
-.btn:hover {
-    transform: translateY(-4px);
-    opacity: .85;
-}
-
-/* SECTIONS */
-
-section {
-    padding: 115px 0;
-}
-
-.section-label {
-    color: #829fff;
-    font-size: 11px;
-    letter-spacing: 4px;
-    font-weight: 700;
-}
-
-.section-title {
-    font-size: clamp(32px,5vw,50px);
-    margin: 12px 0 22px;
-    letter-spacing: -1px;
-}
-
-.section-description {
-    color: #aab3c8;
-    max-width: 650px;
-    font-size: 15px;
-}
-
-/* ABOUT */
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-}
-
-.about-visual {
-    min-height: 330px;
-    border: 1px solid rgba(130,160,255,.2);
-    border-radius: 24px;
-    background: linear-gradient(140deg,
-    rgba(65,91,180,.25),
-    rgba(125,75,190,.12));
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 75px;
-    letter-spacing: 10px;
-    font-weight: 800;
-    color: #b1c4ff;
-}
-
-/* PRODUCTS */
-
-.products {
-    background: #0c1020;
-}
-
-.product-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    margin-top: 50px;
-}
-
-.product-card {
-    padding: 38px;
-    border: 1px solid rgba(255,255,255,.09);
-    background: linear-gradient(145deg,#141b31,#0d1222);
-    border-radius: 22px;
-    transition: .3s;
-}
-
-.product-card:hover {
-    transform: translateY(-7px);
-    border-color: #718fff;
-}
-
-.product-icon {
-    width: 65px;
-    height: 65px;
-    border-radius: 18px;
-    background: linear-gradient(135deg,#648eff,#a17cff);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    margin-bottom: 30px;
-}
-
-.product-card h3 {
-    font-size: 26px;
-    margin-bottom: 8px;
-}
-
-.product-category {
-    font-size: 11px;
-    color: #8baaff;
-    letter-spacing: 2px;
-}
-
-.product-card p {
-    color: #aab3c8;
-    font-size: 14px;
-    margin: 20px 0;
-}
-
-.status {
-    display: inline-block;
-    font-size: 11px;
-    padding: 5px 13px;
-    border-radius: 20px;
-    background: rgba(100,140,255,.14);
-    color: #9bb7ff;
-}
-
-/* TECHNOLOGY */
-
-.tech-grid {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 15px;
-    margin-top: 45px;
-}
-
-.tech-item {
-    border: 1px solid rgba(255,255,255,.09);
-    padding: 24px 15px;
-    text-align: center;
-    border-radius: 14px;
-    color: #c8d2e8;
-    font-size: 14px;
-    background: rgba(255,255,255,.025);
-}
-
-/* CONTACT */
-
-.contact {
-    text-align: center;
-    background: radial-gradient(ellipse at center,
-    rgba(74,91,190,.17), transparent 70%);
-}
-
-.contact .section-description {
-    margin: auto;
-}
-
-.contact .btn {
-    display: inline-block;
-    margin-top: 35px;
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid rgba(255,255,255,.08);
-    padding: 35px 0;
-    color: #77829a;
-    font-size: 12px;
-}
-
-.footer-inner {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-footer a:hover {
-    color: white;
-}
-
-/* MOBILE */
-
-@media(max-width:750px) {
-    .nav-links {
-        gap: 12px;
-        font-size: 10px;
+    .header-inner {
+      max-width: 1200px;
+      height: 100%;
+      margin: auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .logo {
-        font-size: 20px;
-        letter-spacing: 3px;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+
+    nav {
+      display: flex;
+      gap: 36px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+    }
+
+    nav a {
+      transition: opacity 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 0.45;
     }
 
     .hero {
-        min-height: 690px;
+      min-height: 760px;
+      padding: 180px 24px 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #f7f7f7;
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #777;
+      margin-bottom: 30px;
     }
 
     .hero h1 {
-        letter-spacing: -2px;
+      font-size: clamp(64px, 12vw, 120px);
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      line-height: 1.2;
+      margin-bottom: 30px;
     }
 
-    .about-grid,
+    .hero h2 {
+      font-size: clamp(20px, 3vw, 30px);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .section {
+      padding: 120px 24px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      color: #888;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 55px;
+    }
+
+    .about {
+      background: #fff;
+    }
+
+    .about-text {
+      max-width: 760px;
+      font-size: 16px;
+      color: #555;
+      line-height: 2.3;
+    }
+
+    .about-text strong {
+      color: #111;
+    }
+
+    .products {
+      background: #f7f7f7;
+    }
+
     .product-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about-visual {
-        min-height: 230px;
-    }
-
-    .tech-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    section {
-        padding: 85px 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
     }
 
     .product-card {
-        padding: 28px;
+      background: #fff;
+      padding: 48px 38px;
+      border: 1px solid #eee;
+      transition: transform 0.3s, box-shadow 0.3s;
     }
-}
-</style>
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+    }
+
+    .product-number {
+      font-size: 12px;
+      color: #999;
+      letter-spacing: 0.2em;
+      margin-bottom: 30px;
+    }
+
+    .product-card h3 {
+      font-size: 27px;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .product-card .subtitle {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 22px;
+    }
+
+    .product-card p {
+      font-size: 14px;
+      color: #666;
+      line-height: 2;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 5px 13px;
+      border: 1px solid #ddd;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    .technology {
+      background: #fff;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: #e5e5e5;
+      border: 1px solid #e5e5e5;
+    }
+
+    .tech-item {
+      background: #fff;
+      padding: 35px 20px;
+      text-align: center;
+    }
+
+    .tech-item h3 {
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .tech-item p {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .business {
+      background: #f7f7f7;
+    }
+
+    .business-list {
+      max-width: 760px;
+      border-top: 1px solid #ddd;
+    }
+
+    .business-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      padding: 22px 10px;
+      border-bottom: 1px solid #ddd;
+      font-size: 14px;
+    }
+
+    .business-row dt {
+      color: #888;
+    }
+
+    .business-row dd {
+      color: #222;
+    }
+
+    .contact {
+      background: #111;
+      color: #fff;
+      text-align: center;
+    }
+
+    .contact .section-label {
+      color: #999;
+    }
+
+    .contact .section-title {
+      margin-bottom: 25px;
+    }
+
+    .contact p {
+      color: #aaa;
+      font-size: 14px;
+      margin-bottom: 35px;
+    }
+
+    .contact-button {
+      display: inline-block;
+      padding: 14px 42px;
+      border: 1px solid #fff;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      transition: all 0.3s;
+    }
+
+    .contact-button:hover {
+      background: #fff;
+      color: #111;
+    }
+
+    footer {
+      background: #111;
+      color: #777;
+      border-top: 1px solid #333;
+      padding: 35px 24px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-bottom: 18px;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        height: 65px;
+      }
+
+      .header-inner {
+        padding: 0 18px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      nav {
+        gap: 14px;
+        font-size: 10px;
+      }
+
+      .hero {
+        min-height: 650px;
+      }
+
+      .section {
+        padding: 85px 22px;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .business-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      nav {
+        gap: 9px;
+        font-size: 9px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-<div class="container">
-<nav>
+  <div class="header-inner">
     <a href="#" class="logo">ASUNAGI</a>
-    <div class="nav-links">
-        <a href="#about">ABOUT</a>
-        <a href="#products">PRODUCTS</a>
-        <a href="#technology">TECH</a>
-        <a href="#contact">CONTACT</a>
-    </div>
-</nav>
-</div>
+
+    <nav>
+      <a href="#about">ABOUT</a>
+      <a href="#products">PRODUCTS</a>
+      <a href="#technology">TECH</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
-<!-- HERO -->
-
-<section class="hero">
-<div class="container hero-content">
-    <div class="label">INDEPENDENT APP DEVELOPMENT STUDIO</div>
-
-    <h1>
-        Create a better<br>
-        <span class="gradient">Tomorrow.</span>
-    </h1>
-
-    <p>
-        Technology meets creativity.<br>
-        AIとテクノロジーの力で、日常をもっと便利に、もっと心地よく。
-        ASUNAGIは新しい価値を生み出すアプリ開発スタジオです。
-    </p>
-
-    <div class="hero-buttons">
-        <a href="#products" class="btn btn-primary">EXPLORE PRODUCTS →</a>
-        <a href="#about" class="btn btn-outline">ABOUT ASUNAGI</a>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Independent App Development Studio</div>
+      <h1>ASUNAGI</h1>
+      <h2>Technology for a Better Tomorrow.</h2>
+      <p>アイデアとテクノロジーで、日常に新しい価値を。</p>
     </div>
-</div>
-</section>
+  </section>
 
-<!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-label">01 / About</div>
+      <h2 class="section-title">Creating New Possibilities.</h2>
 
-<section id="about">
-<div class="container about-grid">
+      <div class="about-text">
+        <p>
+          <strong>ASUNAGI</strong> は、AIとテクノロジーを活用し、
+          スマートフォンアプリやデジタルサービスの企画・開発を行う
+          個人開発スタジオです。
+        </p>
+        <br>
+        <p>
+          日常の小さな不便を解決すること。
+          使う人にとって、本当に価値のあるものをつくること。
+        </p>
+        <br>
+        <p>
+          シンプルで使いやすく、暮らしや仕事をより快適にする
+          プロダクトの創造を目指しています。
+        </p>
+      </div>
+    </div>
+  </section>
 
-<div>
-    <div class="section-label">01 / ABOUT</div>
-    <h2 class="section-title">Technology for<br>Everyday Life.</h2>
+  <section class="section products" id="products">
+    <div class="container">
+      <div class="section-label">02 / Products</div>
+      <h2 class="section-title">Our Products.</h2>
 
-    <p class="section-description">
-        ASUNAGIは、AIを活用したスマートフォンアプリの企画・開発を行う個人開発スタジオです。<br><br>
-
-        日常の小さな不便を見つけ、テクノロジーによって解決する。
-        シンプルで使いやすく、長く愛されるプロダクトを目指しています。
-    </p>
-</div>
-
-<div class="about-visual">
-    A S U
-</div>
-
-</div>
-</section>
-
-<!-- PRODUCTS -->
-
-<section class="products" id="products">
-<div class="container">
-
-    <div class="section-label">02 / PRODUCTS</div>
-    <h2 class="section-title">What We Create.</h2>
-
-    <p class="section-description">
-        日常をもっと便利にする、ASUNAGIのプロダクト。
-    </p>
-
-    <div class="product-grid">
+      <div class="product-grid">
 
         <div class="product-card">
-            <div class="product-icon">✦</div>
-            <div class="product-category">ANDROID APPLICATION</div>
-            <h3>PETA NOTE</h3>
-            <p>
-                付箋のように気軽に使えるメモ・リマインダーアプリ。
-                アイデアや予定を、シンプルに管理。
-            </p>
-            <span class="status">APP DEVELOPMENT</span>
-            <p>
-                <a href="https://asunagistudio-max.github.io/peta-note-privacy/">
-                Privacy Policy →
-                </a>
-            </p>
+          <div class="product-number">PRODUCT 01</div>
+          <h3>PETA NOTE</h3>
+          <div class="subtitle">付箋メモ・リマインダー</div>
+          <p>
+            思いついたことを、すぐにメモ。
+            予定やタスクをシンプルに管理できる
+            Android向け付箋メモアプリ。
+          </p>
+          <span class="status">ANDROID APP</span>
         </div>
 
         <div class="product-card">
-            <div class="product-icon">◈</div>
-            <div class="product-category">SMARTPHONE APPLICATION</div>
-            <h3>ASUNAGI 採寸</h3>
-            <p>
-                スマートフォンを活用した服の採寸支援アプリ。
-                現場の業務をより便利にするプロダクトを開発中。
-            </p>
-            <span class="status">IN DEVELOPMENT</span>
+          <div class="product-number">PRODUCT 02</div>
+          <h3>ASUNAGI 採寸</h3>
+          <div class="subtitle">Smart Measurement</div>
+          <p>
+            スマートフォンを活用し、
+            採寸作業をより手軽で効率的にする
+            アプリケーションを開発中。
+          </p>
+          <span class="status">IN DEVELOPMENT</span>
         </div>
 
+      </div>
     </div>
-</div>
-</section>
+  </section>
 
-<!-- TECHNOLOGY -->
+  <section class="section technology" id="technology">
+    <div class="container">
+      <div class="section-label">03 / Technology</div>
+      <h2 class="section-title">Technology & Innovation.</h2>
 
-<section id="technology">
-<div class="container">
+      <div class="tech-grid">
+        <div class="tech-item">
+          <h3>AI Development</h3>
+          <p>AIを活用した開発</p>
+        </div>
 
-    <div class="section-label">03 / TECHNOLOGY</div>
-    <h2 class="section-title">Powered by Technology.</h2>
+        <div class="tech-item">
+          <h3>Android</h3>
+          <p>Mobile Application</p>
+        </div>
 
-    <p class="section-description">
-        AIとソフトウェア技術を組み合わせ、
-        アイデアを実際に動くプロダクトへ。
-    </p>
+        <div class="tech-item">
+          <h3>Python</h3>
+          <p>Application & Automation</p>
+        </div>
 
-    <div class="tech-grid">
-        <div class="tech-item">AI Development</div>
-        <div class="tech-item">Android / Kotlin</div>
-        <div class="tech-item">Python</div>
-        <div class="tech-item">Web Technology</div>
+        <div class="tech-item">
+          <h3>Web Technology</h3>
+          <p>Web & Digital Solutions</p>
+        </div>
+      </div>
     </div>
+  </section>
 
-</div>
-</section>
+  <section class="section business" id="business">
+    <div class="container">
+      <div class="section-label">04 / Business</div>
+      <h2 class="section-title">Studio Information.</h2>
 
-<!-- CONTACT -->
+      <dl class="business-list">
+        <div class="business-row">
+          <dt>名称</dt>
+          <dd>ASUNAGI（アスナギ）</dd>
+        </div>
 
-<section class="contact" id="contact">
-<div class="container">
+        <div class="business-row">
+          <dt>運営形態</dt>
+          <dd>個人事業</dd>
+        </div>
 
-    <div class="section-label">04 / CONTACT</div>
-    <h2 class="section-title">
-        Let's Create<br>
-        <span class="gradient">Tomorrow.</span>
-    </h2>
+        <div class="business-row">
+          <dt>事業内容</dt>
+          <dd>スマートフォンアプリの企画・開発</dd>
+        </div>
 
-    <p class="section-description">
-        ASUNAGIへのお問い合わせ・最新情報は、
-        公式Xアカウントをご覧ください。
-    </p>
+        <div class="business-row">
+          <dt>主な開発分野</dt>
+          <dd>Androidアプリ、AI活用、業務支援アプリ</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
 
-    <a href="https://x.com/asunagistudio"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="btn btn-primary">
-       FOLLOW ASUNAGI ON X →
-    </a>
-
-</div>
-</section>
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-label">05 / Contact</div>
+      <h2 class="section-title">Let's Connect.</h2>
+      <p>
+        ASUNAGIへのお問い合わせ・最新情報はこちら。
+      </p>
+      <a
+        href="https://x.com/asunagistudio"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-button">
+        CONTACT ON X
+      </a>
+    </div>
+  </section>
 
 </main>
 
 <footer>
-<div class="container footer-inner">
+  <div class="footer-links">
+    <a href="https://x.com/asunagistudio"
+       target="_blank"
+       rel="noopener noreferrer">X</a>
 
-    <div>
-        <strong>ASUNAGI</strong><br>
-        Independent App Development Studio
-    </div>
+    <a href="https://asunagistudio-max.github.io/peta-note-privacy/"
+       target="_blank"
+       rel="noopener noreferrer">PRIVACY POLICY</a>
+  </div>
 
-    <div>
-        <a href="https://x.com/asunagistudio">X</a>
-        &nbsp; / &nbsp;
-        <a href="https://asunagistudio-max.github.io/peta-note-privacy/">
-        Privacy Policy
-        </a>
-    </div>
-
-    <div>© 2026 ASUNAGI. All Rights Reserved.</div>
-
-</div>
+  <p>Operated by ASUNAGI</p>
+  <p>© 2026 ASUNAGI. All Rights Reserved.</p>
 </footer>
 
 </body>
